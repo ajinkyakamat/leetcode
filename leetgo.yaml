@@ -1,0 +1,17 @@
+language: en
+code:
+  lang: cpp
+  separate_description_file: true
+  cpp:
+    out_dir: cpp
+    cxx: g++
+    cxxflags: -std=c++20 -O0 -g
+  python3:
+    out_dir: python
+    executable: python3
+leetcode:
+  site: https://leetcode.com
+  credentials:
+    from: [cookies]
+editor:
+  use: vscode
