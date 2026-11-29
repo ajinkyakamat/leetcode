@@ -1,0 +1,20 @@
+# Local credentials (never commit)
+.env
+.env.*
+!.env.example
+
+# Generated environments and build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.o
+*.out
+*.exe
+a.out
+build/
+.leetgo/
+.cache/
+
+# LeetCode problem statements are for local practice
+question.md
