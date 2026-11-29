@@ -8,10 +8,46 @@ using namespace std;
 
 // @lc code=begin
 
+template<typename BinaryFunction>
+void zip_longest(ListNode* l1, ListNode* l2, BinaryFunction pred) {
+	while(l1 || l2) {
+		pred(l1, l2);
+
+		if(l1 != nullptr) {
+			l1 = l1->next;
+		}
+
+		if(l2 != nullptr) {
+			l2 = l2->next;
+		}
+	}
+}
+
 class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
         
+		auto carry = false;
+		auto ans = ListNode{0};
+
+		auto append = [front = &ans] (int val) mutable {
+			front->next = new ListNode(val);
+			front = front->next;
+		};
+
+		zip_longest(l1, l2, [&](auto a, auto b) {
+
+			auto const sum = carry + (a ? a->val : 0) + (b ? b->val : 0);
+			
+			carry = sum > 9;
+			append(carry ? sum - 10 : sum);
+		});
+
+		if(carry) {
+			append(1);
+		}
+
+		return ans.next;
     }
 };
 
